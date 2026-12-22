@@ -2,7 +2,7 @@
 
 Thanks for helping improve the Datly public SDK. Read [ARCHITECTURE.md](ARCHITECTURE.md)
 before changing a contract, and [RELEASING.md](RELEASING.md) for branch selection.
-New SDK work targets `v1`; fixes for the existing release line target `main`.
+Target `main` for platform v1 development and `master` for legacy v0 fixes.
 
 ## Develop and verify
 

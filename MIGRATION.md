@@ -1,16 +1,16 @@
 # Migrating to the v1 SDK
 
-The `v1` branch is a new public contract surface. It keeps the canonical module
+The platform v1 SDK on `main` introduces new public contracts. It keeps the canonical module
 path `github.com/viant/xdatly`, but replaces the previous nested-module layout
 with one module. It is not a drop-in update for every previous handler or session.
 Keep existing applications on their current pinned versions until migrated.
 
 ## Coordinate module versions
 
-Use matching Datly and xdatly v1 revisions. After the SDK branch is published,
-`go get github.com/viant/xdatly@v1` resolves the branch to a concrete module version;
-commit that resolved version for reproducibility. A branch lookup is not a
-`v1.0.0` release tag. See [RELEASING.md](RELEASING.md).
+Use the SDK version pinned in the target Datly revision’s `go.mod`.
+For development against the SDK tip, `go get github.com/viant/xdatly@main`
+resolves the branch to a concrete version. Verify compatibility before committing
+the pin. See [RELEASING.md](RELEASING.md) for local branch migration instructions.
 
 Remove obsolete requirements on separately versioned SDK submodules after updating
 imports, then run `go mod tidy` and the application's tests. Do not keep old and

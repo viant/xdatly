@@ -15,7 +15,7 @@ authors, runtime implementers and extension providers one small module for typed
 components, handlers, invocation capabilities, response payloads, documentation
 providers, codecs, predicates, async job metadata and optional integration seams.
 
-This branch uses one Go module, `github.com/viant/xdatly`, with Go 1.25. The
+Platform v1 on [`main`](https://github.com/viant/xdatly/tree/main) uses one Go module, `github.com/viant/xdatly`, with Go 1.25. The
 SDK contains contracts and small shared primitives; `github.com/viant/datly`
 supplies the runtime implementation for routing, binding, SQL execution,
 transactions, gateways and generated handlers. The SDK does not import Datly and
@@ -23,15 +23,17 @@ does not automatically register components or providers.
 
 ## Install
 
-Use the canonical module path:
+Use the SDK version pinned by your Datly runtime. To try the latest platform
+development revision in a v1 project, run
 
 ```sh
-go get github.com/viant/xdatly@v1
+go get github.com/viant/xdatly@main
 ```
 
-Pin the resolved version with the matching Datly runtime revision. A branch named
-`v1` does not add `/v1` to Go imports and does not imply a `v1.0.0` release tag.
-See [RELEASING.md](RELEASING.md).
+Go resolves `@v1` as a version prefix. Keep imports under `github.com/viant/xdatly`.
+Legacy v0 applications should keep their existing module pins until they
+[migrate](MIGRATION.md). The previous multi-module SDK is on
+[`master`](https://github.com/viant/xdatly/tree/master).
 
 ## Typed handler example
 
@@ -129,9 +131,8 @@ capability ownership and package boundaries.
 
 ## Development and releases
 
-The `main` branch retains the existing SDK release line. This `v1` branch contains
-the new single-module SDK. It is under release validation; creating or pushing
-the branch does not publish a `v1.0.0` release. See [RELEASING.md](RELEASING.md).
+Target `main` for platform v1 pull requests. See [RELEASING.md](RELEASING.md)
+for branch migration and versioned releases.
 
 Run the package and dependency-boundary checks with:
 

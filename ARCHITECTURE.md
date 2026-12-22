@@ -60,8 +60,7 @@ OpenTelemetry exporters belong to runtime or native implementation packages.
 
 ## Module and release boundary
 
-The existing `main` branch retains its current release line. The `v1` branch
-contains this SDK using the canonical module path; `/v1` is not appended to imports.
-See [RELEASING.md](RELEASING.md) for publication order and the distinction between
-a branch push and a versioned release. The migration changes the previous
-nested-module layout; consumers must use matching Datly and SDK revisions.
+The `main` branch contains the single-module platform v1 SDK at
+`github.com/viant/xdatly`. The legacy `master` branch preserves the nested modules.
+Use matching Datly and SDK revisions. See [RELEASING.md](RELEASING.md) for
+publication order and [MIGRATION.md](MIGRATION.md) for the module transition.
